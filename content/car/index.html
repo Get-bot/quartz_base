@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="format-detection" content="telephone=yes">
+  <title>차량 연락처</title>
+  <style>
+    :root{--bg:#f4f4f2;--card:#fff;--text:#1a1a1a;--sub:#6b6b6b;--muted:#8a8a8a;--line:#e6e6e3;--accent-bg:#e6f1fb;--accent:#185fa5}
+    @media (prefers-color-scheme:dark){:root{--bg:#111;--card:#1c1c1c;--text:#eee;--sub:#a3a3a3;--muted:#8a8a8a;--line:#2e2e2e;--accent-bg:#0c447c;--accent:#b5d4f4}}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif}
+    main{width:100%;max-width:340px;margin:24px 16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 20px 32px;text-align:center}
+    .icon{width:56px;height:56px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+    h1{font-size:19px;font-weight:600;margin:0 0 6px}
+    .desc{font-size:14px;color:var(--sub);line-height:1.6;margin:0 0 28px}
+    .item{text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+    .label{font-size:12px;color:var(--muted);margin:0 0 2px}
+    .num{font-size:21px;font-weight:600;margin:0;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:var(--text);text-decoration:none;display:block}
+    .foot{font-size:12px;color:var(--muted);margin:28px 0 0}
+  </style>
+</head>
+<body>
+<main>
+  <div class="icon" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0H9m-6-6h15m-6 0V6"/></svg>
+  </div>
+  <h1>잠시 주차 중이에요</h1>
+  <p class="desc">차량 이동이 필요하시면<br>아래 번호로 연락 주세요</p>
+
+  <div class="item"><p class="label">연락처 1</p><a class="num" data-n="MDEwNTg1MDU5Njg="></a></div>
+  <div class="item"><p class="label">연락처 2</p><a class="num" data-n="MDEwNjQyMzM4Njc="></a></div>
+
+  <p class="foot">감사합니다</p>
+</main>
+<script>
+  document.querySelectorAll('.num').forEach(function (el) {
+    var n = atob(el.dataset.n);
+    el.textContent = n.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+    el.href = 'tel:' + n;
+  });
+</script>
+</body>
+</html>
